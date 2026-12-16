@@ -1,0 +1,24 @@
+.body {
+  display: flex;
+  flex: 1;
+}
+
+.sidebar {
+  width: 220px;
+  padding: 16px;
+  border-right: 1px solid #ddd;
+}
+
+.vList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+}

@@ -1,0 +1,154 @@
+/* Light coastal / beach NavLink theme
+   Active links are selected with [aria-current="page"], which NavLink sets
+   automatically. Attribute selectors aren't hashed, so this works in a
+   CSS Module. Class names are camelCase for styles.className access. */
+
+:root {
+  --sky: #e3f2f9;        /* header background */
+  --shallows: #bfe0ef;   /* header bottom edge, hover fills */
+  --ocean: #2a7fb0;      /* active / accent blue */
+  --deep-water: #1f4e6b; /* main text */
+  --seafoam: #8fd3c4;
+  --sand: #fbf7ef;       /* subnav background */
+  --dune: #eadfca;       /* subnav border */
+  --coral: #e98a6b;
+}
+
+/* ---------- Header / top nav ---------- */
+.coastalHeader {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 28px;
+  height: 64px;
+  background: var(--sky);
+  border-bottom: 3px solid var(--shallows);
+}
+
+.coastalBrand {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--deep-water);
+  letter-spacing: 0.02em;
+}
+
+.coastalTopnav ul {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.coastalTopnav a {
+  position: relative;
+  display: block;
+  padding: 10px 14px;
+  color: var(--deep-water);
+  text-decoration: none;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+  border-radius: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+/* Wave underline, drawn on hover */
+.coastalTopnav a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%232a7fb0' stroke-width='1.5'/%3E%3C/svg%3E")
+    repeat-x;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.coastalTopnav a:hover {
+  color: var(--ocean);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.coastalTopnav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Active: ocean-blue text, white "sea foam" pill, solid wave underline */
+.coastalTopnav a[aria-current="page"] {
+  color: var(--ocean);
+  background: #fff;
+}
+
+.coastalTopnav a[aria-current="page"]::after {
+  transform: scaleX(1);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%23e98a6b' stroke-width='2'/%3E%3C/svg%3E")
+    repeat-x;
+}
+
+/* ---------- Left subnav ---------- */
+.coastalSubnav {
+  width: 230px;
+  padding: 24px 0;
+  background: var(--sand);
+  border-right: 1px solid var(--dune);
+}
+
+.coastalSubnav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.coastalSubnav a {
+  position: relative;
+  display: block;
+  padding: 10px 24px 10px 38px;
+  color: var(--deep-water);
+  text-decoration: none;
+  border-left: 4px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.coastalSubnav a:hover {
+  background: var(--sky);
+  border-left-color: var(--seafoam);
+}
+
+/* Active: light-blue tide pool with a coral sea-glass dot */
+.coastalSubnav a[aria-current="page"] {
+  background: var(--sky);
+  border-left-color: var(--ocean);
+  color: var(--ocean);
+  font-weight: 600;
+}
+
+.coastalSubnav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--coral);
+  transform: translateY(-50%);
+}
+
+/* ---------- Keyboard focus ---------- */
+.coastalTopnav a:focus-visible,
+.coastalSubnav a:focus-visible {
+  outline: 2px solid var(--ocean);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coastalTopnav a,
+  .coastalTopnav a::after,
+  .coastalSubnav a {
+    transition: none;
+  }
+}
